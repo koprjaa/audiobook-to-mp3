@@ -1,4 +1,4 @@
-// Project: audiobook-mp3
+// Project: audiobook-to-mp3
 // File: tests/audit.rs
 // Description: Regression tests for problems found when auditing the Rust port against the Python tool.
 // Author: Jan Alexandr Kopřiva
@@ -17,7 +17,7 @@ fn ffmpeg(args: &[&str]) {
 }
 
 fn tool() -> Command {
-    Command::new(env!("CARGO_BIN_EXE_audiobook-mp3"))
+    Command::new(env!("CARGO_BIN_EXE_audiobook-to-mp3"))
 }
 
 /// A tone with a pause every 14 s, a PNG cover, and a spec that points at them.

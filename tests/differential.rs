@@ -1,4 +1,4 @@
-// Project: audiobook-mp3
+// Project: audiobook-to-mp3
 // File: tests/differential.rs
 // Description: Replay original Python observations against the Rust CLI on synthetic audio.
 // Author: Jan Alexandr Kopřiva
@@ -219,7 +219,7 @@ struct Run {
 
 impl Run {
     fn exec(&self, args: &[String], build: Option<&str>) -> (i32, String) {
-        let result = Command::new(env!("CARGO_BIN_EXE_audiobook-mp3"))
+        let result = Command::new(env!("CARGO_BIN_EXE_audiobook-to-mp3"))
             .args(args)
             .output()
             .unwrap();

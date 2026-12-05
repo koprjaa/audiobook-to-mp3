@@ -1,4 +1,4 @@
-# Project: audiobook-mp3
+# Project: audiobook-to-mp3
 # File: tests/fixtures/differential.tsv
 # Description: Output of the original Python tool and of this crate on synthetic audio.
 # Author: Jan Alexandr Kopřiva

@@ -1,4 +1,4 @@
-// Project: audiobook-mp3
+// Project: audiobook-to-mp3
 // File: src/main.rs
 // Description: Command line tool that analyses, transcribes and builds MP3 audiobook sets.
 // Author: Jan Alexandr Kopřiva
@@ -11,10 +11,10 @@ mod text;
 use std::process::ExitCode;
 
 const USAGE: &str = "usage:
-  audiobook-mp3 info   <folder>
-  audiobook-mp3 jingle <template> <from_s> <to_s> <folder>
-  audiobook-mp3 text   <file> <from_s> <to_s>
-  audiobook-mp3 build  <book.json>";
+  audiobook-to-mp3 info   <folder>
+  audiobook-to-mp3 jingle <template> <from_s> <to_s> <folder>
+  audiobook-to-mp3 text   <file> <from_s> <to_s>
+  audiobook-to-mp3 build  <book.json>";
 
 fn number(s: &str) -> Result<f64, String> {
     s.parse().map_err(|_| format!("not a number: {s}"))

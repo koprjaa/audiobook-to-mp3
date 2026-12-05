@@ -1,4 +1,4 @@
-// Project: audiobook-mp3
+// Project: audiobook-to-mp3
 // File: src/audio.rs
 // Description: ffmpeg helpers plus the info and jingle commands.
 // Author: Jan Alexandr Kopřiva

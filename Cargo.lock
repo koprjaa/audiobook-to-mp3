@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "audiobook-mp3"
+name = "audiobook-to-mp3"
 version = "1.0.0"
 dependencies = [
  "id3",

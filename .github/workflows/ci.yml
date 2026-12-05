@@ -1,4 +1,4 @@
-# Project: audiobook-mp3
+# Project: audiobook-to-mp3
 # File: .github/workflows/ci.yml
 # Description: Check formatting, linting, and tests on Linux and Windows.
 # Author: Jan Alexandr Kopřiva

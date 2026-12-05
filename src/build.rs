@@ -1,4 +1,4 @@
-// Project: audiobook-mp3
+// Project: audiobook-to-mp3
 // File: src/build.rs
 // Description: Cuts chapters at pauses and writes tagged MP3 files with a cover and playlist.
 // Author: Jan Alexandr Kopřiva

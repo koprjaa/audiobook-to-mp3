@@ -1,4 +1,4 @@
-// Project: audiobook-mp3
+// Project: audiobook-to-mp3
 // File: src/text.rs
 // Description: Transcribes a time range of an audio file with whisper.cpp.
 // Author: Jan Alexandr Kopřiva
@@ -12,12 +12,12 @@ const MODEL_URL: &str = "https://huggingface.co/ggerganov/whisper.cpp/resolve/ma
 /// Prints `start-end text` per segment, with times relative to the whole file.
 pub fn cmd_text(file: &str, from: f64, to: f64) -> Result<(), String> {
     let model =
-        std::env::var("AUDIOBOOK_MP3_MODEL").unwrap_or_else(|_| "ggml-small.bin".to_string());
+        std::env::var("AUDIOBOOK_TO_MP3_MODEL").unwrap_or_else(|_| "ggml-small.bin".to_string());
     if !std::path::Path::new(&model).is_file() {
         return Err(format!(
             "whisper model not found: {model}\n\
              Download {MODEL_URL} and put it in the working directory,\n\
-             or point AUDIOBOOK_MP3_MODEL at it."
+             or point AUDIOBOOK_TO_MP3_MODEL at it."
         ));
     }
     let samples: Vec<f32> = pcm(file, Some(from), Some(to), 16000)?

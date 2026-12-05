@@ -1,4 +1,4 @@
-// Project: audiobook-mp3
+// Project: audiobook-to-mp3
 // File: tests/text.rs
 // Description: Transcription checks; the model-based one is opt-in because it needs the Whisper model.
 // Author: Jan Alexandr Kopřiva
@@ -7,8 +7,8 @@
 use std::process::Command;
 
 fn run_text(model: &str) -> std::process::Output {
-    Command::new(env!("CARGO_BIN_EXE_audiobook-mp3"))
-        .env("AUDIOBOOK_MP3_MODEL", model)
+    Command::new(env!("CARGO_BIN_EXE_audiobook-to-mp3"))
+        .env("AUDIOBOOK_TO_MP3_MODEL", model)
         .args([
             "text",
             concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/speech.flac"),
@@ -52,11 +52,11 @@ fn missing_model_is_reported() {
     assert!(String::from_utf8_lossy(&out.stderr).contains("whisper model not found"));
 }
 
-/// Needs ggml-small.bin: `AUDIOBOOK_MP3_MODEL=/path/ggml-small.bin cargo test -- --ignored`.
+/// Needs ggml-small.bin: `AUDIOBOOK_TO_MP3_MODEL=/path/ggml-small.bin cargo test -- --ignored`.
 #[test]
 #[ignore = "needs the Whisper model, see README"]
 fn transcription_is_close_to_faster_whisper() {
-    let model = std::env::var("AUDIOBOOK_MP3_MODEL").expect("set AUDIOBOOK_MP3_MODEL");
+    let model = std::env::var("AUDIOBOOK_TO_MP3_MODEL").expect("set AUDIOBOOK_TO_MP3_MODEL");
     let out = run_text(&model);
     assert!(
         out.status.success(),
@@ -79,7 +79,7 @@ fn transcription_is_close_to_faster_whisper() {
 
 #[test]
 fn usage_errors_exit_nonzero() {
-    let out = Command::new(env!("CARGO_BIN_EXE_audiobook-mp3"))
+    let out = Command::new(env!("CARGO_BIN_EXE_audiobook-to-mp3"))
         .output()
         .unwrap();
     assert_eq!(out.status.code(), Some(1));

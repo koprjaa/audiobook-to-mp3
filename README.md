@@ -1,8 +1,8 @@
-# audiobook-mp3
+# audiobook-to-mp3
 
 Converts an audiobook into MP3 files for CDs, car radios and phones.
 
-[![CI](https://github.com/koprjaa/audiobook-mp3/actions/workflows/ci.yml/badge.svg)](https://github.com/koprjaa/audiobook-mp3/actions/workflows/ci.yml)
+[![CI](https://github.com/koprjaa/audiobook-to-mp3/actions/workflows/ci.yml/badge.svg)](https://github.com/koprjaa/audiobook-to-mp3/actions/workflows/ci.yml)
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
 
 The workflow is written for Czech audiobooks.
@@ -26,7 +26,7 @@ Install a current stable Rust toolchain, `cmake` and a C++ compiler (they build 
 cargo build --release
 ```
 
-The executable is `target/release/audiobook-mp3` (`audiobook-mp3.exe` on Windows). `ffmpeg` and `ffprobe` must be on `PATH`.
+The executable is `target/release/audiobook-to-mp3` (`audiobook-to-mp3.exe` on Windows). `ffmpeg` and `ffprobe` must be on `PATH`.
 
 `text` needs the Whisper `small` model in whisper.cpp format. Download it once (about 465 MB):
 
@@ -34,15 +34,15 @@ The executable is `target/release/audiobook-mp3` (`audiobook-mp3.exe` on Windows
 curl -L -o ggml-small.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin
 ```
 
-Put it in the working directory, or set `AUDIOBOOK_MP3_MODEL` to its path. The other commands do not need it.
+Put it in the working directory, or set `AUDIOBOOK_TO_MP3_MODEL` to its path. The other commands do not need it.
 
 ## Use
 
 ```bash
-audiobook-mp3 info "<folder>"
-audiobook-mp3 jingle "<file>.m4a" 30 33 "<folder>"
-audiobook-mp3 text "<file>.m4a" 600 660
-audiobook-mp3 build book.json
+audiobook-to-mp3 info "<folder>"
+audiobook-to-mp3 jingle "<file>.m4a" 30 33 "<folder>"
+audiobook-to-mp3 text "<file>.m4a" 600 660
+audiobook-to-mp3 build book.json
 ```
 
 Describe a book in a JSON file:
@@ -75,7 +75,7 @@ cargo test
 The tests generate synthetic audio with `ffmpeg` and replay recorded output of the original Python version (`tests/fixtures/differential.tsv`). The transcription test needs the model and is skipped by default:
 
 ```bash
-AUDIOBOOK_MP3_MODEL=ggml-small.bin cargo test -- --ignored
+AUDIOBOOK_TO_MP3_MODEL=ggml-small.bin cargo test -- --ignored
 ```
 
 ## Differences from the Python version
