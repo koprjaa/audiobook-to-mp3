@@ -1,0 +1,17 @@
+# Project: audiobook-mp3
+# File: .gitignore
+# Description: Ignore build output, local tools, and editor files.
+# Author: Jan Alexandr Kopřiva
+# License: AGPL-3.0-or-later
+/target/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.bin
+
+# personal book specs and covers stay local
+/knihy/

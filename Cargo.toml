@@ -1,0 +1,23 @@
+# Project: audiobook-mp3
+# File: Cargo.toml
+# Description: Rust package and dependency definitions.
+# Author: Jan Alexandr Kopřiva
+# License: AGPL-3.0-or-later
+[package]
+name = "audiobook-mp3"
+version = "1.0.0"
+edition = "2021"
+authors = ["Jan Alexandr Kopřiva"]
+license = "AGPL-3.0-or-later"
+description = "Converts an audiobook into MP3 files for CDs, car radios and phones."
+repository = "https://github.com/koprjaa/audiobook-mp3"
+
+[dependencies]
+id3 = "1.17"
+rustfft = "6.4"
+serde_json = "1"
+unicode-normalization = "0.1"
+whisper-rs = "0.16"
+
+[dev-dependencies]
+tempfile = "3"
