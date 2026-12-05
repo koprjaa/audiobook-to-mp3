@@ -64,26 +64,20 @@ Describe a book in a JSON file:
 }
 ```
 
-`start` and `end` are in seconds and optional, and so is `short`. Only write artist or translator tags you have verified; put the rest in `_poznamky`.
+`src`, `out`, `author`, `album`, `cover` and each chapter's `file` and `title` are required. `start` and `end` are in seconds. Optional keys: `year`, `description`, `short` per chapter, `author_short`, `sort_author`, `cover_crop` (an ffmpeg crop such as `844:844:0:0`), `language` (default `ces`) and `track_minutes` (default 5). Other keys are ignored, so you can keep notes in the file.
 
-## Tests
+`build book.json` with this spec writes:
 
-```bash
-cargo test
+```
+001 - Prologue (01).mp3
+002 - Prologue (02).mp3
+003 - Chapter 1 (01).mp3
+004 - Chapter 2 (01).mp3
+Book Title.m3u
+folder.jpg
 ```
 
-The tests generate synthetic audio with `ffmpeg` and replay recorded output of the original Python version (`tests/fixtures/differential.tsv`). The transcription test needs the model and is skipped by default:
-
-```bash
-AUDIOBOOK_TO_MP3_MODEL=ggml-small.bin cargo test -- --ignored
-```
-
-## Differences from the Python version
-
-- `text` uses whisper.cpp instead of faster-whisper. On synthetic Czech speech the words match 88% (14 s clip) to 97% (47 s clip), but segment boundaries and start times differ a little.
-- Files shorter than 300 s are now checked for mono from their start. The Python version reported them as stereo.
-- A silent `jingle` template is an error instead of a list of `nan` hits.
-- Playlists use `\n` line endings on every system (Python wrote `\r\n` on Windows).
+Each MP3 carries the cover and tags such as `title=Prologue (01/02)`, `artist=Author Name`, `track=1/4`.
 
 ## License
 
