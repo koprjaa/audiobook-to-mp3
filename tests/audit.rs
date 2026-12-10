@@ -257,3 +257,20 @@ fn info_lists_the_readable_files_around_a_broken_one() {
     assert!(!out.status.success());
     assert!(String::from_utf8_lossy(&out.stdout).contains("b.wav"));
 }
+
+#[test]
+fn a_rebuild_with_fewer_tracks_reports_the_leftovers() {
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = tmp.path();
+    let mut spec = book(dir);
+    spec["track_minutes"] = json!(0.2);
+    assert!(build(dir, &spec).status.success());
+    spec["track_minutes"] = json!(1);
+    let out = build(dir, &spec);
+    // Tracks 002 and 003 of the first build would still play from the CD.
+    assert!(!out.status.success());
+    let err = String::from_utf8_lossy(&out.stderr);
+    assert!(err.contains("002 - T (02).mp3"), "{err}");
+    assert!(!err.contains("001 - T (01).mp3"), "{err}");
+    assert!(dir.join("out/003 - T (03).mp3").exists());
+}

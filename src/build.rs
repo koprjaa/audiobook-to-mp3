@@ -452,7 +452,8 @@ pub fn cmd_build(spec_path: &str) -> Result<(), String> {
             py_list(&bad)
         }
     );
-    check_decoded(&bad)
+    check_decoded(&bad)?;
+    check_leftovers(&out, &names)
 }
 
 /// A track that does not decode makes the whole build a failure.
@@ -462,6 +463,25 @@ fn check_decoded(bad: &[String]) -> Result<(), String> {
     } else {
         Err(format!("decoding errors in: {}", py_list(bad)))
     }
+}
+
+/// MP3s this build did not write (left from an earlier build) would play from the CD too.
+/// They are reported, not deleted: `out` may hold files that are not ours.
+fn check_leftovers(out: &str, names: &[String]) -> Result<(), String> {
+    let mut left: Vec<String> = fs::read_dir(out)
+        .map_err(|e| format!("cannot read {out}: {e}"))?
+        .filter_map(Result::ok)
+        .map(|e| e.file_name().to_string_lossy().into_owned())
+        .filter(|n| n.to_lowercase().ends_with(".mp3") && !names.contains(n))
+        .collect();
+    if left.is_empty() {
+        return Ok(());
+    }
+    left.sort();
+    Err(format!(
+        "{out} also holds MP3s this build did not write, delete them before burning: {}",
+        py_list(&left)
+    ))
 }
 
 #[cfg(test)]
