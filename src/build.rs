@@ -323,6 +323,9 @@ pub fn cmd_build(spec_path: &str) -> Result<(), String> {
                     if mono { "1" } else { "2" },
                     "-ar",
                     "44100",
+                    // ffmpeg 9.1: bez přebalení do celých rámců libmp3lame odmítne zkrácený poslední rámec ("inadequate AVFrame plane padding")
+                    "-af",
+                    "asetnsamples=n=1152:p=0",
                     "-c:a",
                     "libmp3lame",
                     "-b:a",
